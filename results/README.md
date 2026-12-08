@@ -11,6 +11,7 @@ and `neat_config.ini` for NEAT) and `summary.json` (champion scored on all 8 tra
 | `neat/default` | NEAT-Python | 0-29 | 5049ddd |
 | `ga/sigma_schedule` | GA, sigma shrinks 0.3 -> 0.05 over the run | 0-4 | `--sigma-control schedule` (c74ed3e) |
 | `ga/sigma_self_adaptive` | GA, each genome carries its own sigma | 0-4 | `--sigma-control self_adaptive` (c74ed3e) |
+| `ga/ablation_*` | GA ablations, one setting changed each (below) | 0-2 (sigma0.5: 0-12) | aef363e |
 | `eval/` | Comparison tables and held-out scores (below) | | |
 
 All runs: pop 100 x 100 generations, trained on the 7 `TRAIN_TRACKS`, 4 worker processes.
@@ -55,6 +56,40 @@ Files: `eval/ga_first5_vs_rest.txt`, `eval/neat_first5_vs_rest.txt`.
 
 No significant difference (p >= 0.48). Self-adaptive sigma stayed between about 0.25 and 0.35,
 so it barely adapted. File: `eval/sigma_control.txt`.
+
+## GA ablations (3 seeds each)
+
+One setting changed at a time, seeds 0-2, always 10,000 evaluations (population size is budget-matched).
+Clean seeds on each unseen track:
+
+| Setting | Peanut clean | hairpin_brake clean |
+|---|---|---|
+| Default (pop 100 x 100, sigma 0.3, tournament 3) | 3/3 | 0/3 |
+| `pop50`: 50 x 200 generations | 3/3 | 0/3 |
+| `pop200`: 200 x 50 generations | 2/3 | 0/3 |
+| `sigma0.1` | 1/3 | 0/3 |
+| `sigma0.5` | 3/3 | 1/3 (2 of 3 seeds never crash) |
+| `tourn2` | 1/3 | 0/3 |
+| `tourn7` | 1/3 | 0/3 |
+
+Population and selection pressure didn't help; sigma 0.5 was the only setting where GA drivers learned to slow down.
+File: `eval/ablations_held_out.txt`.
+
+### Follow-up: sigma 0.5 on 10 new seeds (3-12)
+
+Seeds 0-2 were used to pick sigma 0.5, so the follow-up uses fresh seeds.
+
+| hairpin_brake | Laps | Clean seeds | Crash rate |
+|---|---|---|---|
+| GA default sigma 0.3 (30 seeds) | 0.41 | 3/30 | 82% |
+| GA sigma 0.5 (seeds 3-12) | 0.80 | 3/10 | 51% |
+| NEAT (30 seeds) | 1.42 | 23/30 | 16% |
+
+- Better than the default GA on laps (p = 0.04); clean seeds not significant (p = 0.15).
+- Still behind NEAT: p = 0.004 (laps), 0.02 (clean seeds).
+- Peanut: 7/10 clean, not significantly different from the default GA (p = 0.47).
+
+Bigger mutations close about a third of the gap to NEAT. File: `eval/sigma0.5_held_out.txt`.
 
 ## Second held-out track: hairpin_brake
 

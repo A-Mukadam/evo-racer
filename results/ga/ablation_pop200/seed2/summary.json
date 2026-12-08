@@ -1,0 +1,62 @@
+{
+  "seed": 2,
+  "evals": 10000,
+  "seconds": 283.0,
+  "best_single_seed_fitness": 7618.333547996403,
+  "champion_validation_fitness": 7082.894759250972,
+  "champion_generation": 42,
+  "test_seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009
+  ],
+  "tracks": {
+    "oval": {
+      "laps": 3.2880000000000003,
+      "crashes": 0,
+      "fitness": 8288.5
+    },
+    "rounded_rect": {
+      "laps": 2.99,
+      "crashes": 0,
+      "fitness": 9044.75
+    },
+    "wavy": {
+      "laps": 2.824242424242424,
+      "crashes": 0,
+      "fitness": 9397.666666666666
+    },
+    "f1_chicanes": {
+      "laps": 2.7621621621621624,
+      "crashes": 0,
+      "fitness": 10305.166666666666
+    },
+    "f1_hairpins": {
+      "laps": 0.2660377358490566,
+      "crashes": 10,
+      "fitness": 1463.4277423356484
+    },
+    "f1_esses": {
+      "laps": 2.3649999999999998,
+      "crashes": 0,
+      "fitness": 9538.833333333332
+    },
+    "f1_reverse": {
+      "laps": 0.4885714285714286,
+      "crashes": 10,
+      "fitness": 1769.791159405452
+    },
+    "peanut": {
+      "laps": 2.822857142857143,
+      "crashes": 0,
+      "fitness": 9962.333333333332
+    }
+  }
+}

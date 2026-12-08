@@ -10,6 +10,7 @@ results/ga/*
 !results/ga/default/
 !results/ga/sigma_schedule/
 !results/ga/sigma_self_adaptive/
+!results/ga/ablation_*/
 !results/neat/
 results/neat/*
 !results/neat/default/
